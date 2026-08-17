@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - أناقة</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='%23E86130'/%3E%3Ctext x='60' y='28' text-anchor='middle' font-family='Arial' font-size='12' font-weight='700' fill='%23B58A3A' letter-spacing='2'%3Eد.ق.ل.ج.ل%3C/text%3E%3Ctext x='60' y='60' text-anchor='middle' font-family='Arial' font-size='22' font-weight='800' fill='%23FFFFFF' letter-spacing='3'%3EANAQAH%3C/text%3E%3C/svg%3E">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ===== Font Awesome (محلي) ===== -->
+    <link rel="stylesheet" href="webfonts/fontawesome-free-7.3.1-web/css/all.min.css">
+    
+    <!-- ===== CSS ===== -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .register-page {
+            min-height: 100vh;
+            background: #F5F4F3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            direction: rtl;
+        }
+        .register-box {
+            max-width: 420px;
+            width: 100%;
+            background: #FFFFFF;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 8px 35px rgba(69, 70, 69, 0.06);
+            border: 1px solid #F5F4F3;
+        }
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .register-header .icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 14px;
+            border-radius: 16px;
+            background: #E86130;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 16px rgba(232, 97, 48, 0.25);
+        }
+        .register-header h1 {
+            margin: 0;
+            color: #454645;
+            font-size: 24px;
+            font-weight: 800;
+        }
+        .register-header h1 span {
+            color: #E86130;
+        }
+        .register-header p {
+            margin: 8px 0 0;
+            color: #888888;
+            font-size: 14px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #454645;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .required {
+            color: #E86130;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #E86130;
+            pointer-events: none;
+            font-size: 18px;
+        }
+        .toggle-password {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888888;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.2s;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .toggle-password:hover {
+            color: #E86130;
+        }
+        .form-control {
+            width: 100%;
+            height: 48px;
+            padding: 0 46px 0 46px;
+            border: 2px solid #D3D0CE;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: #454645;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: 0.2s;
+        }
+        .form-control:focus {
+            border-color: #E86130;
+            box-shadow: 0 0 0 4px rgba(232, 97, 48, 0.08);
+        }
+        .form-control.error {
+            border-color: #dc3545;
+        }
+        .btn-register {
+            width: 100%;
+            height: 48px;
+            border: 0;
+            border-radius: 10px;
+            background: #E86130;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(232, 97, 48, 0.2);
+        }
+        .btn-register:hover {
+            background: #C94A1E;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(232, 97, 48, 0.3);
+        }
+        .alert-error {
+            background: #fff1f0;
+            border: 1px solid #f2c4c0;
+            color: #9d2d25;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+        .alert-error p {
+            margin: 0;
+        }
+        .alert-success {
+            background: #eff8f2;
+            border: 1px solid #c6dfce;
+            color: #23613d;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+        .register-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #888888;
+        }
+        .register-footer a {
+            color: #E86130;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .register-footer a:hover {
+            color: #C94A1E;
+            text-decoration: underline;
+        }
+        .form-error {
+            display: none;
+            margin-top: 4px;
+            color: #dc3545;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .form-error.show {
+            display: block;
+        }
+        .terms-text {
+            font-size: 12px;
+            color: #888888;
+            text-align: center;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+        .terms-text a {
+            color: #E86130;
+            text-decoration: none;
+        }
+        .terms-text a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 480px) {
+            .register-box {
+                padding: 24px;
+            }
+            .register-header h1 {
+                font-size: 20px;
+            }
+            .register-header .icon {
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+  
+
+    <!-- ===== CONTENT ===== -->
+    <div class="register-page">
+        <div class="register-box">
+
+            <div class="register-header">
+                <div class="icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h1>أناقة <span>للفخامة</span></h1>
+                <p>أنشئ حساباً جديداً للوصول إلى الخدمات</p>
+            </div>
+
+            <!-- ===== تنبيه الأخطاء ===== -->
+            <div id="register-alert" class="alert-error" style="display:none;">
+                <p id="alert-text"></p>
+            </div>
+
+            <div id="register-success" class="alert-success" style="display:none;">
+                <p id="success-text">✅ تم إنشاء الحساب بنجاح! جاري التحويل...</p>
+            </div>
+
+            <!-- ===== نموذج إنشاء حساب ===== -->
+            <form id="register-form" onsubmit="validateRegister(event)">
+
+                <div class="form-group">
+                    <label>الاسم الكامل <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i class="fas fa-user"></i></span>
+                        <input type="text" id="full_name" class="form-control" placeholder="أدخل اسمك الكامل" required>
+                    </div>
+                    <div id="name-error" class="form-error">يرجى إدخال الاسم الكامل</div>
+                </div>
+
+                <div class="form-group">
+                    <label>البريد الإلكتروني <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i class="fas fa-envelope"></i></span>
+                        <input type="email" id="email" class="form-control" placeholder="user@anagah.com" required>
+                    </div>
+                    <div id="email-error" class="form-error">يرجى إدخال بريد إلكتروني صحيح</div>
+                </div>
+
+                <div class="form-group">
+                    <label>رقم الجوال <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i class="fas fa-phone"></i></span>
+                        <input type="tel" id="phone" class="form-control" placeholder="05XXXXXXXX" maxlength="10" required>
+                    </div>
+                    <div id="phone-error" class="form-error">رقم الجوال يجب أن يكون 10 أرقام ويبدأ بـ 05</div>
+                </div>
+
+                <div class="form-group">
+                    <label>كلمة المرور <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i class="fas fa-lock"></i></span>
+                        <input type="password" id="password" class="form-control" placeholder="********" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="toggleIcon"></i>
+                        </button>
+                    </div>
+                    <div id="password-error" class="form-error">كلمة المرور يجب أن تكون 8 أحرف على الأقل</div>
+                </div>
+
+                <div class="form-group">
+                    <label>تأكيد كلمة المرور <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i class="fas fa-lock"></i></span>
+                        <input type="password" id="password_confirmation" class="form-control" placeholder="********" required>
+                        <button type="button" class="toggle-password" onclick="togglePasswordConfirm()">
+                            <i class="fas fa-eye" id="toggleIconConfirm"></i>
+                        </button>
+                    </div>
+                    <div id="confirm-error" class="form-error">كلمة المرور غير متطابقة</div>
+                </div>
+
+                <div class="form-group" style="margin-top:4px;">
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:400;font-size:13px;color:#5A5A5A;">
+                        <input type="checkbox" id="terms" required>
+                        أوافق على <a href="#" style="color:#E86130;text-decoration:none;">الشروط والأحكام</a>
+                    </label>
+                    <div id="terms-error" class="form-error">يرجى الموافقة على الشروط والأحكام</div>
+                </div>
+
+                <button type="submit" class="btn-register">إنشاء حساب</button>
+
+            </form>
+
+            <div class="register-footer">
+                لديك حساب بالفعل؟
+                <a href="login.html">تسجيل الدخول</a>
+            </div>
+
+        </div>
+    </div>
+
+  
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // ===== Toggle Password =====
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        function togglePasswordConfirm() {
+            const passwordInput = document.getElementById('password_confirmation');
+            const toggleIcon = document.getElementById('toggleIconConfirm');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // ===== Validate Register =====
+        function validateRegister(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('full_name');
+            const email = document.getElementById('email');
+            const phone = document.getElementById('phone');
+            const password = document.getElementById('password');
+            const confirm = document.getElementById('password_confirmation');
+            const terms = document.getElementById('terms');
+            const alertBox = document.getElementById('register-alert');
+            const alertText = document.getElementById('alert-text');
+            const successBox = document.getElementById('register-success');
+            
+            let isValid = true;
+            
+            // Reset errors
+            document.querySelectorAll('.form-error').forEach(function(el) {
+                el.classList.remove('show');
+            });
+            document.querySelectorAll('.form-control').forEach(function(el) {
+                el.classList.remove('error');
+            });
+            alertBox.style.display = 'none';
+            successBox.style.display = 'none';
+            
+            // Validate name
+            if (!name.value.trim() || name.value.trim().length < 2) {
+                document.getElementById('name-error').classList.add('show');
+                name.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email.value.trim() || !emailRegex.test(email.value.trim())) {
+                document.getElementById('email-error').classList.add('show');
+                email.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate phone
+            const phoneRegex = /^05\d{8}$/;
+            if (!phone.value.trim() || !phoneRegex.test(phone.value.trim())) {
+                document.getElementById('phone-error').classList.add('show');
+                phone.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate password
+            if (!password.value.trim() || password.value.trim().length < 8) {
+                document.getElementById('password-error').classList.add('show');
+                password.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate confirm password
+            if (password.value.trim() !== confirm.value.trim()) {
+                document.getElementById('confirm-error').classList.add('show');
+                confirm.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate terms
+            if (!terms.checked) {
+                document.getElementById('terms-error').classList.add('show');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                alertBox.style.display = 'block';
+                alertText.textContent = 'يرجى مراجعة البيانات المطلوبة.';
+                return;
+            }
+            
+            // Success
+            successBox.style.display = 'block';
+            document.getElementById('success-text').textContent = '✅ تم إنشاء الحساب بنجاح! جاري التحويل...';
+            
+            // Disable button
+            document.querySelector('.btn-register').disabled = true;
+            document.querySelector('.btn-register').textContent = 'جاري التحويل...';
+            
+            // Redirect after 2 seconds
+            setTimeout(function() {
+                window.location.href = 'login.html';
+            }, 2000);
+        }
+
+        // ===== Phone number formatting =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const phoneInput = document.getElementById('phone');
+            phoneInput.addEventListener('input', function() {
+                this.value = this.value.replace(/\D/g, '');
+            });
+        });
+
+        console.log('✨ أناقة - للفخامة عنوان ✨');
+    </script>
+
+</body>
+</html>

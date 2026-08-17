@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد - أناقة</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='%23E86130'/%3E%3Ctext x='60' y='28' text-anchor='middle' font-family='Arial' font-size='12' font-weight='700' fill='%23B58A3A' letter-spacing='2'%3Eد.ق.ل.ج.ل%3C/text%3E%3Ctext x='60' y='60' text-anchor='middle' font-family='Arial' font-size='22' font-weight='800' fill='%23FFFFFF' letter-spacing='3'%3EANAQAH%3C/text%3E%3C/svg%3E">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="webfonts/fontawesome-free-7.3.1-web/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .booking-page {
+            min-height: 100vh;
+            background: #F5F4F3;
+            padding: 45px 20px 70px;
+            direction: rtl;
+        }
+        .booking-wrapper {
+            max-width: 720px;
+            margin: auto;
+        }
+        .booking-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .booking-header .icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 14px;
+            border-radius: 16px;
+            background: #E86130;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 16px rgba(232, 97, 48, 0.25);
+        }
+        .booking-header h1 {
+            margin: 0;
+            color: #454645;
+            font-size: 28px;
+            font-weight: 800;
+        }
+        .booking-header h1 span {
+            color: #E86130;
+        }
+        .booking-header p {
+            margin: 8px 0 0;
+            color: #888888;
+            font-size: 14px;
+        }
+        .booking-card {
+            background: #FFFFFF;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 8px 35px rgba(69, 70, 69, 0.06);
+            border: 1px solid #F5F4F3;
+        }
+        .step-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #454645;
+            font-size: 17px;
+            font-weight: 700;
+        }
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #E86130;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #454645;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .required {
+            color: #E86130;
+        }
+        .form-control {
+            width: 100%;
+            height: 44px;
+            padding: 0 14px;
+            border: 2px solid #D3D0CE;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: #454645;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        .form-control:focus {
+            border-color: #E86130;
+            box-shadow: 0 0 0 4px rgba(232, 97, 48, 0.08);
+        }
+        .form-control.error {
+            border-color: #dc3545;
+        }
+        .form-control:disabled {
+            background: #F5F4F3;
+            cursor: not-allowed;
+        }
+        textarea.form-control {
+            height: 80px;
+            padding-top: 10px;
+            resize: vertical;
+        }
+        .section-divider {
+            border: 0;
+            border-top: 1px solid #F5F4F3;
+            margin: 24px 0;
+        }
+        .btn-submit {
+            width: 100%;
+            height: 48px;
+            border: 0;
+            border-radius: 10px;
+            background: #E86130;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            box-shadow: 0 4px 16px rgba(232, 97, 48, 0.2);
+        }
+        .btn-submit:hover {
+            background: #C94A1E;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(232, 97, 48, 0.3);
+        }
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+        .branch-info-box {
+            background: #F5F4F3;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border-right: 4px solid #E86130;
+            margin-bottom: 20px;
+        }
+        .branch-info-box p {
+            margin: 0;
+            color: #454645;
+            font-size: 14px;
+        }
+        .branch-info-box .label {
+            color: #888888;
+            font-size: 12px;
+        }
+        .booking-alert {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+        .booking-alert.show {
+            display: block;
+        }
+        .booking-alert.error {
+            background: #fff1f0;
+            border: 1px solid #f2c4c0;
+            color: #9d2d25;
+        }
+        .booking-alert.success {
+            background: #eff8f2;
+            border: 1px solid #c6dfce;
+            color: #23613d;
+        }
+        .form-error {
+            display: none;
+            margin-top: 4px;
+            color: #dc3545;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .form-error.show {
+            display: block;
+        }
+        .slot-btn {
+            padding: 10px;
+            border: 2px solid #D3D0CE;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: #454645;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            text-align: center;
+        }
+        .slot-btn:hover:not(.selected):not(:disabled) {
+            border-color: #E86130;
+            background: #FFF1EB;
+        }
+        .slot-btn.selected {
+            background: #E86130 !important;
+            border-color: #E86130 !important;
+            color: #FFFFFF !important;
+        }
+        .slot-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .slot-btn .slot-time {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .slot-btn .slot-status {
+            display: block;
+            font-size: 10px;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+        .slot-btn.selected .slot-status {
+            color: rgba(255,255,255,0.8);
+        }
+        .slot-btn.full {
+            background: #F5F4F3;
+            border-color: #D3D0CE;
+            color: #D3D0CE;
+            cursor: not-allowed;
+        }
+        @media (max-width: 600px) {
+            .booking-card {
+                padding: 20px 16px;
+            }
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .booking-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+        <nav class="nav-container">
+            <div class="logo-container">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logo.png" alt="أناقة" class="logo-img">
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">الرئيسية</a>
+                <a href="branches.html" class="nav-link">الفروع</a>
+                <a href="my-bookings.html" class="nav-link">حجوزاتي</a>
+                <a href="about.html" class="nav-link">عن الشركة</a>
+                <a href="contact.html" class="nav-link">تواصل معنا</a>
+            </div>
+            <div class="nav-actions">
+                <a href="booking.html" class="btn-booking">احجز موعدك</a>
+                <a href="login.html" class="btn-login">
+                    <i class="fas fa-right-to-bracket"></i>
+                    <span>تسجيل الدخول</span>
+                </a>
+                <button class="btn-mobile" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="mobile-menu">
+            <div class="mobile-menu-content">
+                <a href="index.html" class="mobile-link">الرئيسية</a>
+                <a href="branches.html" class="mobile-link">الفروع</a>
+                <a href="my-bookings.html" class="mobile-link">حجوزاتي</a>
+                <a href="about.html" class="mobile-link">عن الشركة</a>
+                <a href="contact.html" class="mobile-link">تواصل معنا</a>
+                <a href="booking.html" class="mobile-booking">احجز موعدك</a>
+                <hr>
+                <a href="login.html" class="mobile-link" style="color:#E86130;">تسجيل الدخول</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="booking-page">
+        <div class="booking-wrapper">
+
+            <div class="booking-header">
+                <div class="icon"><i class="fas fa-calendar-check"></i></div>
+                <h1>احجز <span>موعدك</span></h1>
+                <p>اختر الفرع والتاريخ والوقت المناسب لك</p>
+            </div>
+
+            <div class="booking-card">
+
+                <div id="booking-alert" class="booking-alert error">
+                    <span id="alert-text"></span>
+                </div>
+
+                <form id="booking-form" onsubmit="validateBooking(event)">
+
+                    <!-- ===== الخطوة 1: الفرع ===== -->
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        اختر الفرع
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>المنطقة <span class="required">*</span></label>
+                            <select id="region-select" class="form-control">
+                                <option value="">اختر المنطقة</option>
+                                <option value="الرياض">الرياض</option>
+                                <option value="جدة">جدة</option>
+                                <option value="الدمام">الدمام</option>
+                                <option value="مكة">مكة المكرمة</option>
+                                <option value="المدينة">المدينة المنورة</option>
+                                <option value="الخبر">الخبر</option>
+                            </select>
+                            <div id="region-error" class="form-error">يرجى اختيار المنطقة</div>
+                        </div>
+                        <div class="form-group">
+                            <label>الفرع <span class="required">*</span></label>
+                            <select id="branch-select" class="form-control" disabled>
+                                <option value="">اختر المنطقة أولاً</option>
+                            </select>
+                            <div id="branch-error" class="form-error">يرجى اختيار الفرع</div>
+                        </div>
+                    </div>
+
+                    <div id="branch-info" class="branch-info-box" style="display:none;">
+                        <p>
+                            <span class="label">الفرع:</span>
+                            <span id="selected-branch-name" style="font-weight:600;"></span>
+                            <span style="margin-right:16px;">
+                                <span class="label">المنطقة:</span>
+                                <span id="selected-branch-region"></span>
+                            </span>
+                        </p>
+                    </div>
+
+                    <hr class="section-divider">
+
+                    <!-- ===== الخطوة 2: التاريخ والوقت ===== -->
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        اختر التاريخ والوقت
+                    </div>
+
+                    <div class="form-group">
+                        <label>التاريخ <span class="required">*</span></label>
+                        <input type="date" id="appointment-date" class="form-control">
+                        <div id="date-error" class="form-error">يرجى اختيار التاريخ</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>الوقت <span class="required">*</span></label>
+                        <div class="grid-3" id="time-slots">
+                            <!-- سيتم إنشاء الأوقات بواسطة JavaScript -->
+                        </div>
+                        <div id="time-error" class="form-error">يرجى اختيار الوقت</div>
+                    </div>
+
+                    <hr class="section-divider">
+
+                    <!-- ===== الخطوة 3: البيانات ===== -->
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        بيانات العميل
+                    </div>
+
+                    <div class="form-group">
+                        <label>الاسم الكامل <span class="required">*</span></label>
+                        <input type="text" id="customer_name" class="form-control" placeholder="أدخل اسمك الكامل">
+                        <div id="name-error" class="form-error">يرجى إدخال الاسم الكامل</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>رقم الجوال <span class="required">*</span></label>
+                        <input type="tel" id="customer_phone" class="form-control" placeholder="05XXXXXXXX" maxlength="10">
+                        <div id="phone-error" class="form-error">رقم الجوال يجب أن يكون 10 أرقام ويبدأ بـ 05</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="customer_email" class="form-control" placeholder="example@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>ملاحظات</label>
+                        <textarea id="customer_notes" class="form-control" placeholder="أي ملاحظات إضافية..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">تأكيد الحجز</button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <a href="index.html" class="footer-logo">
+                    <img src="images/logo.png" alt="أناقة">
+                </a>
+                <p class="footer-description">
+                    أناقة للخياطة تقدم لكم خدمات الخياطة والتفصيل
+                    بجودة عالية واهتمام بأدق التفاصيل.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-snapchat-ghost"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">روابط سريعة</h4>
+                <a href="index.html" class="footer-link"><i class="fas fa-chevron-left"></i> الرئيسية</a>
+                <a href="branches.html" class="footer-link"><i class="fas fa-chevron-left"></i> فروعنا</a>
+                <a href="my-bookings.html" class="footer-link"><i class="fas fa-chevron-left"></i> حجوزاتي</a>
+                <a href="about.html" class="footer-link"><i class="fas fa-chevron-left"></i> عن الشركة</a>
+                <a href="contact.html" class="footer-link"><i class="fas fa-chevron-left"></i> تواصل معنا</a>
+                <a href="booking.html" class="footer-link"><i class="fas fa-chevron-left"></i> حجز موعد</a>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">خدماتنا</h4>
+                <div class="footer-service"><i class="fas fa-scissors"></i> الخياطة والتفصيل</div>
+                <div class="footer-service"><i class="fas fa-shirt"></i> تفصيل الملابس</div>
+                <div class="footer-service"><i class="fas fa-ruler-combined"></i> أخذ المقاسات</div>
+                <div class="footer-service"><i class="fas fa-star"></i> جودة وأناقة</div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">تواصل معنا</h4>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <span>الهاتف</span>
+                        <a href="tel:+966500000000">+966 50 000 0000</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <span>البريد الإلكتروني</span>
+                        <a href="mailto:info@anagah.com">info@anagah.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-location-dot"></i>
+                    <div>
+                        <span>العنوان</span>
+                        <span>الرياض، المملكة العربية السعودية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p>&copy; 2026 أناقة للخياطة. جميع الحقوق محفوظة.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <span>|</span>
+                    <a href="#">الشروط والأحكام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // ===== Branch selection =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const regionSelect = document.getElementById('region-select');
+            const branchSelect = document.getElementById('branch-select');
+            const branchInfo = document.getElementById('branch-info');
+            const selectedName = document.getElementById('selected-branch-name');
+            const selectedRegion = document.getElementById('selected-branch-region');
+
+            const branches = {
+                'الرياض': ['الفرع الرئيسي', 'فرع الرياض 2', 'فرع الرياض 3'],
+                'جدة': ['فرع جدة', 'فرع جدة 2'],
+                'الدمام': ['فرع الدمام', 'فرع الدمام 2'],
+                'مكة': ['فرع مكة'],
+                'المدينة': ['فرع المدينة'],
+                'الخبر': ['فرع الخبر']
+            };
+
+            regionSelect.addEventListener('change', function() {
+                const region = this.value;
+                branchSelect.innerHTML = '<option value="">اختر الفرع</option>';
+                
+                if (region && branches[region]) {
+                    branches[region].forEach(function(branch) {
+                        const option = document.createElement('option');
+                        option.value = branch;
+                        option.textContent = branch;
+                        branchSelect.appendChild(option);
+                    });
+                    branchSelect.disabled = false;
+                } else {
+                    branchSelect.disabled = true;
+                }
+                
+                branchInfo.style.display = 'none';
+            });
+
+            branchSelect.addEventListener('change', function() {
+                if (this.value) {
+                    selectedName.textContent = this.value;
+                    selectedRegion.textContent = regionSelect.value;
+                    branchInfo.style.display = 'block';
+                } else {
+                    branchInfo.style.display = 'none';
+                }
+            });
+        });
+
+        // ===== Generate time slots =====
+        function generateTimeSlots() {
+            const container = document.getElementById('time-slots');
+            container.innerHTML = '';
+            
+            const times = [
+                '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
+                '12:00', '12:30', '13:00', '13:30', '14:00', '14:30',
+                '15:00', '15:30', '16:00', '16:30', '17:00', '17:30',
+                '18:00', '18:30', '19:00', '19:30', '20:00', '20:30'
+            ];
+            
+            const now = new Date();
+            const today = now.toISOString().split('T')[0];
+            const selectedDate = document.getElementById('appointment-date').value;
+            const isToday = selectedDate === today;
+            
+            times.forEach(function(time) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'slot-btn';
+                btn.dataset.time = time;
+                
+                // تحقق إذا كان الوقت في الماضي (لليوم فقط)
+                if (isToday) {
+                    const [hours, minutes] = time.split(':').map(Number);
+                    const nowHours = now.getHours();
+                    const nowMinutes = now.getMinutes();
+                    
+                    if (hours < nowHours || (hours === nowHours && minutes < nowMinutes)) {
+                        btn.disabled = true;
+                        btn.classList.add('full');
+                    }
+                }
+                
+                // أضف حالة عشوائية لبعض المواعيد (محاكاة)
+                const random = Math.random();
+                if (random < 0.15 && !btn.disabled) {
+                    btn.classList.add('full');
+                    btn.disabled = true;
+                }
+                
+                btn.innerHTML = `
+                    <span class="slot-time">${time}</span>
+                    <span class="slot-status">${btn.disabled ? 'غير متاح' : 'متاح'}</span>
+                `;
+                
+                btn.addEventListener('click', function() {
+                    if (this.disabled) return;
+                    
+                    document.querySelectorAll('.slot-btn').forEach(function(b) {
+                        b.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    document.getElementById('time-error').classList.remove('show');
+                });
+                
+                container.appendChild(btn);
+            });
+        }
+
+        // ===== Update time slots when date changes =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // تعيين الحد الأدنى للتاريخ اليوم
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointment-date').min = today;
+            document.getElementById('appointment-date').value = today;
+            
+            generateTimeSlots();
+            
+            document.getElementById('appointment-date').addEventListener('change', function() {
+                generateTimeSlots();
+                // إعادة تعيين التحديد
+                document.querySelectorAll('.slot-btn').forEach(function(b) {
+                    b.classList.remove('selected');
+                });
+                document.getElementById('time-error').classList.remove('show');
+            });
+        });
+
+        // ===== Booking validation =====
+        function validateBooking(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('customer_name');
+            const phone = document.getElementById('customer_phone');
+            const date = document.getElementById('appointment-date');
+            const region = document.getElementById('region-select');
+            const branch = document.getElementById('branch-select');
+            const timeSelected = document.querySelector('.slot-btn.selected');
+            const alertBox = document.getElementById('booking-alert');
+            const alertText = document.getElementById('alert-text');
+            
+            let isValid = true;
+            
+            // Reset errors
+            document.querySelectorAll('.form-error').forEach(function(el) {
+                el.classList.remove('show');
+            });
+            document.querySelectorAll('.form-control').forEach(function(el) {
+                el.classList.remove('error');
+            });
+            alertBox.classList.remove('show');
+            
+            // Validate region
+            if (!region.value) {
+                document.getElementById('region-error').classList.add('show');
+                region.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate branch
+            if (!branch.value) {
+                document.getElementById('branch-error').classList.add('show');
+                branch.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate date
+            if (!date.value) {
+                document.getElementById('date-error').classList.add('show');
+                date.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate time
+            if (!timeSelected) {
+                document.getElementById('time-error').classList.add('show');
+                isValid = false;
+            }
+            
+            // Validate name
+            if (!name.value.trim() || name.value.trim().length < 2) {
+                document.getElementById('name-error').classList.add('show');
+                name.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate phone
+            if (!/^05\d{8}$/.test(phone.value.trim())) {
+                document.getElementById('phone-error').classList.add('show');
+                phone.classList.add('error');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                alertBox.className = 'booking-alert show error';
+                alertText.textContent = 'يرجى مراجعة البيانات المطلوبة.';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+            
+            // Success - جمع البيانات
+            const bookingData = {
+                region: region.value,
+                branch: branch.value,
+                date: date.value,
+                time: timeSelected.dataset.time,
+                customer: name.value.trim(),
+                phone: phone.value.trim(),
+                email: document.getElementById('customer_email').value.trim(),
+                notes: document.getElementById('customer_notes').value.trim()
+            };
+            
+            console.log('بيانات الحجز:', bookingData);
+            
+            alertBox.className = 'booking-alert show success';
+            alertText.textContent = '✅ تم تأكيد حجزك بنجاح! رقم الحجز: BK-' + Math.floor(1000 + Math.random() * 9000);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Disable submit
+            document.querySelector('.btn-submit').disabled = true;
+            document.querySelector('.btn-submit').textContent = 'تم الحجز ✓';
+        }
+    </script>
+
+</body>
+</html>

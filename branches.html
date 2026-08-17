@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفروع - أناقة</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='%23E86130'/%3E%3Ctext x='60' y='28' text-anchor='middle' font-family='Arial' font-size='12' font-weight='700' fill='%23B58A3A' letter-spacing='2'%3Eد.ق.ل.ج.ل%3C/text%3E%3Ctext x='60' y='60' text-anchor='middle' font-family='Arial' font-size='22' font-weight='800' fill='%23FFFFFF' letter-spacing='3'%3EANAQAH%3C/text%3E%3C/svg%3E">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ===== Font Awesome ===== -->
+<link rel="stylesheet" href="webfonts/fontawesome-free-7.3.1-web/css/all.min.css">
+    
+    <!-- ===== CSS ===== -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .branches-page {
+            min-height: 100vh;
+            background: #F5F4F3;
+            padding: 60px 20px 80px;
+        }
+        .branches-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .branches-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .branches-header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #454645;
+            margin-bottom: 12px;
+        }
+        .branches-header h1 span {
+            color: #E86130;
+        }
+        .branches-header p {
+            color: #888888;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .branches-grid-page {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .branch-card-page {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(69, 70, 69, 0.06);
+            border: 1px solid #F5F4F3;
+            transition: all 0.3s;
+        }
+        .branch-card-page:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(69, 70, 69, 0.1);
+            border-color: #DF9B7D;
+        }
+        .branch-card-page .branch-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+        .branch-card-page .branch-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #454645;
+            margin: 0;
+        }
+        .branch-card-page .branch-region {
+            color: #888888;
+            font-size: 14px;
+            margin: 4px 0 0;
+        }
+        .branch-card-page .branch-status {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .branch-card-page .branch-address {
+            color: #5A5A5A;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .branch-card-page .branch-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid #F5F4F3;
+        }
+        .branch-card-page .branch-time {
+            color: #5A5A5A;
+            font-size: 13px;
+        }
+        .branch-card-page .btn-book-page {
+            background: #E86130;
+            color: #FFFFFF;
+            padding: 8px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(232, 97, 48, 0.2);
+        }
+        .branch-card-page .btn-book-page:hover {
+            background: #C94A1E;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(232, 97, 48, 0.3);
+        }
+        .no-branches {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 60px 20px;
+            color: #888888;
+        }
+        .no-branches i {
+            font-size: 48px;
+            color: #D3D0CE;
+            display: block;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 768px) {
+            .branches-header h1 {
+                font-size: 28px;
+            }
+            .branches-grid-page {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+        <nav class="nav-container">
+            <div class="logo-container">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logo.png" alt="أناقة" class="logo-img">
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">الرئيسية</a>
+                <a href="branches.html" class="nav-link active">الفروع</a>
+                <a href="my-bookings.html" class="nav-link">حجوزاتي</a>
+                <a href="about.html" class="nav-link">عن الشركة</a>
+                <a href="contact.html" class="nav-link">تواصل معنا</a>
+            </div>
+            <div class="nav-actions">
+                <a href="booking.html" class="btn-booking">احجز موعدك</a>
+                <a href="login.html" class="btn-login">
+                    <i class="fas fa-right-to-bracket"></i>
+                    <span>تسجيل الدخول</span>
+                </a>
+                <button class="btn-mobile" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="mobile-menu">
+            <div class="mobile-menu-content">
+                <a href="index.html" class="mobile-link">الرئيسية</a>
+                <a href="branches.html" class="mobile-link">الفروع</a>
+                <a href="my-bookings.html" class="mobile-link">حجوزاتي</a>
+                <a href="about.html" class="mobile-link">عن الشركة</a>
+                <a href="contact.html" class="mobile-link">تواصل معنا</a>
+                <a href="booking.html" class="mobile-booking">احجز موعدك</a>
+                <hr>
+                <a href="login.html" class="mobile-link" style="color:#E86130;">تسجيل الدخول</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="branches-page">
+        <div class="branches-wrapper">
+
+            <div class="branches-header">
+                <span style="color:#E86130;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;">
+                    <i class="fas fa-store" style="margin-left:8px;"></i> فروعنا
+                </span>
+                <h1>اختر <span>الفرع</span> الأقرب إليك</h1>
+                <p>تعرف على فروعنا وأوقات العمل واختر الأقرب لك</p>
+            </div>
+
+            <div class="branches-grid-page">
+
+                <!-- الفرع 1 -->
+                <div class="branch-card-page">
+                    <div class="branch-top">
+                        <div>
+                            <h3 class="branch-name">الفرع الرئيسي</h3>
+                            <div class="branch-region">الرياض</div>
+                        </div>
+                        <span class="branch-status">نشط</span>
+                    </div>
+                    <p class="branch-address">شارع الملك فهد، حي العليا، الرياض</p>
+                    <div class="branch-bottom">
+                        <span class="branch-time">08:00 - 20:00</span>
+                        <a href="booking.html?branch=1" class="btn-book-page">احجز الآن</a>
+                    </div>
+                </div>
+
+                <!-- الفرع 2 -->
+                <div class="branch-card-page">
+                    <div class="branch-top">
+                        <div>
+                            <h3 class="branch-name">فرع جدة</h3>
+                            <div class="branch-region">جدة</div>
+                        </div>
+                        <span class="branch-status">نشط</span>
+                    </div>
+                    <p class="branch-address">شارع التحلية، حي الروضة، جدة</p>
+                    <div class="branch-bottom">
+                        <span class="branch-time">09:00 - 22:00</span>
+                        <a href="booking.html?branch=2" class="btn-book-page">احجز الآن</a>
+                    </div>
+                </div>
+
+                <!-- الفرع 3 -->
+                <div class="branch-card-page">
+                    <div class="branch-top">
+                        <div>
+                            <h3 class="branch-name">فرع الدمام</h3>
+                            <div class="branch-region">الدمام</div>
+                        </div>
+                        <span class="branch-status">نشط</span>
+                    </div>
+                    <p class="branch-address">شارع الأمير محمد بن فهد، حي الشاطئ، الدمام</p>
+                    <div class="branch-bottom">
+                        <span class="branch-time">08:00 - 21:00</span>
+                        <a href="booking.html?branch=3" class="btn-book-page">احجز الآن</a>
+                    </div>
+                </div>
+
+                <!-- الفرع 4 -->
+                <div class="branch-card-page">
+                    <div class="branch-top">
+                        <div>
+                            <h3 class="branch-name">فرع مكة</h3>
+                            <div class="branch-region">مكة المكرمة</div>
+                        </div>
+                        <span class="branch-status">نشط</span>
+                    </div>
+                    <p class="branch-address">شارع العزيزية، حي النزهة، مكة المكرمة</p>
+                    <div class="branch-bottom">
+                        <span class="branch-time">08:00 - 20:00</span>
+                        <a href="booking.html?branch=4" class="btn-book-page">احجز الآن</a>
+                    </div>
+                </div>
+
+                <!-- الفرع 5 -->
+                <div class="branch-card-page">
+                    <div class="branch-top">
+                        <div>
+                            <h3 class="branch-name">فرع المدينة</h3>
+                            <div class="branch-region">المدينة المنورة</div>
+                        </div>
+                        <span class="branch-status">نشط</span>
+                    </div>
+                    <p class="branch-address">شارع الملك عبدالعزيز، حي الحرة، المدينة المنورة</p>
+                    <div class="branch-bottom">
+                        <span class="branch-time">09:00 - 21:00</span>
+                        <a href="booking.html?branch=5" class="btn-book-page">احجز الآن</a>
+                    </div>
+                </div>
+
+                <!-- الفرع 6 -->
+                <div class="branch-card-page">
+                    <div class="branch-top">
+                        <div>
+                            <h3 class="branch-name">فرع الخبر</h3>
+                            <div class="branch-region">الخبر</div>
+                        </div>
+                        <span class="branch-status">نشط</span>
+                    </div>
+                    <p class="branch-address">شارع الأمير تركي، حي الخبر الجنوبية، الخبر</p>
+                    <div class="branch-bottom">
+                        <span class="branch-time">08:00 - 20:00</span>
+                        <a href="booking.html?branch=6" class="btn-book-page">احجز الآن</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <a href="index.html" class="footer-logo">
+                    <img src="images/logo.png" alt="أناقة">
+                </a>
+                <p class="footer-description">
+                    أناقة للخياطة تقدم لكم خدمات الخياطة والتفصيل
+                    بجودة عالية واهتمام بأدق التفاصيل.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-snapchat-ghost"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">روابط سريعة</h4>
+                <a href="index.html" class="footer-link"><i class="fas fa-chevron-left"></i> الرئيسية</a>
+                <a href="branches.html" class="footer-link"><i class="fas fa-chevron-left"></i> فروعنا</a>
+                <a href="my-bookings.html" class="footer-link"><i class="fas fa-chevron-left"></i> حجوزاتي</a>
+                <a href="about.html" class="footer-link"><i class="fas fa-chevron-left"></i> عن الشركة</a>
+                <a href="contact.html" class="footer-link"><i class="fas fa-chevron-left"></i> تواصل معنا</a>
+                <a href="booking.html" class="footer-link"><i class="fas fa-chevron-left"></i> حجز موعد</a>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">خدماتنا</h4>
+                <div class="footer-service"><i class="fas fa-scissors"></i> الخياطة والتفصيل</div>
+                <div class="footer-service"><i class="fas fa-shirt"></i> تفصيل الملابس</div>
+                <div class="footer-service"><i class="fas fa-ruler-combined"></i> أخذ المقاسات</div>
+                <div class="footer-service"><i class="fas fa-star"></i> جودة وأناقة</div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">تواصل معنا</h4>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <span>الهاتف</span>
+                        <a href="tel:+966500000000">+966 50 000 0000</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <span>البريد الإلكتروني</span>
+                        <a href="mailto:info@anagah.com">info@anagah.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-location-dot"></i>
+                    <div>
+                        <span>العنوان</span>
+                        <span>الرياض، المملكة العربية السعودية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p>&copy; 2026 أناقة للخياطة. جميع الحقوق محفوظة.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <span>|</span>
+                    <a href="#">الشروط والأحكام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

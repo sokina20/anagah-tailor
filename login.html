@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - أناقة</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='%23E86130'/%3E%3Ctext x='60' y='28' text-anchor='middle' font-family='Arial' font-size='12' font-weight='700' fill='%23B58A3A' letter-spacing='2'%3Eد.ق.ل.ج.ل%3C/text%3E%3Ctext x='60' y='60' text-anchor='middle' font-family='Arial' font-size='22' font-weight='800' fill='%23FFFFFF' letter-spacing='3'%3EANAQAH%3C/text%3E%3C/svg%3E">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ===== Font Awesome (محلي) ===== -->
+    <link rel="stylesheet" href="webfonts/fontawesome-free-7.3.1-web/css/all.min.css">
+    
+    <!-- ===== CSS ===== -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .login-page {
+            min-height: 100vh;
+            background: #F5F4F3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            direction: rtl;
+        }
+        .login-box {
+            max-width: 420px;
+            width: 100%;
+            background: #FFFFFF;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 8px 35px rgba(69, 70, 69, 0.06);
+            border: 1px solid #F5F4F3;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-header .icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 14px;
+            border-radius: 16px;
+            background: #E86130;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 16px rgba(232, 97, 48, 0.25);
+        }
+        .login-header h1 {
+            margin: 0;
+            color: #454645;
+            font-size: 24px;
+            font-weight: 800;
+        }
+        .login-header h1 span {
+            color: #E86130;
+        }
+        .login-header p {
+            margin: 8px 0 0;
+            color: #888888;
+            font-size: 14px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #454645;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .required {
+            color: #E86130;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #E86130;
+            pointer-events: none;
+            font-size: 18px;
+        }
+        .toggle-password {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888888;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.2s;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .toggle-password:hover {
+            color: #E86130;
+        }
+        .form-control {
+            width: 100%;
+            height: 48px;
+            padding: 0 46px 0 46px;
+            border: 2px solid #D3D0CE;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: #454645;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: 0.2s;
+        }
+        .form-control:focus {
+            border-color: #E86130;
+            box-shadow: 0 0 0 4px rgba(232, 97, 48, 0.08);
+        }
+        .form-control.error {
+            border-color: #dc3545;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #5A5A5A;
+            cursor: pointer;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #E86130;
+            cursor: pointer;
+        }
+        .btn-login {
+            width: 100%;
+            height: 48px;
+            border: 0;
+            border-radius: 10px;
+            background: #E86130;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(232, 97, 48, 0.2);
+        }
+        .btn-login:hover {
+            background: #C94A1E;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(232, 97, 48, 0.3);
+        }
+        .alert-error {
+            background: #fff1f0;
+            border: 1px solid #f2c4c0;
+            color: #9d2d25;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+        .alert-error p {
+            margin: 0;
+        }
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #888888;
+        }
+        .login-footer a {
+            color: #E86130;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .login-footer a:hover {
+            color: #C94A1E;
+            text-decoration: underline;
+        }
+        .form-error {
+            display: none;
+            margin-top: 4px;
+            color: #dc3545;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .form-error.show {
+            display: block;
+        }
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 24px;
+            }
+            .login-header h1 {
+                font-size: 20px;
+            }
+            .login-header .icon {
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="login-page">
+        <div class="login-box">
+
+            <div class="login-header">
+                <div class="icon">
+                    <i class="fas fa-user-cog"></i>
+                </div>
+                <h1>أناقة <span>للفخامة</span></h1>
+                <p>أدخل بياناتك للوصول إلى حسابك</p>
+            </div>
+
+            <!-- ===== تنبيه الأخطاء ===== -->
+            <div id="login-alert" class="alert-error" style="display:none;">
+                <p id="alert-text">البريد الإلكتروني أو كلمة المرور غير صحيحة</p>
+            </div>
+
+            <!-- ===== نموذج تسجيل الدخول ===== -->
+            <form id="login-form" onsubmit="validateLogin(event)">
+
+                <div class="form-group">
+                    <label>البريد الإلكتروني <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i class="fas fa-envelope"></i></span>
+                        <input type="email" id="email" class="form-control" placeholder="example@anagah.com" required>
+                    </div>
+                    <div id="email-error" class="form-error">يرجى إدخال بريد إلكتروني صحيح</div>
+                </div>
+
+                <div class="form-group">
+                    <label>كلمة المرور <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i class="fas fa-lock"></i></span>
+                        <input type="password" id="password" class="form-control" placeholder="********" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="toggleIcon"></i>
+                        </button>
+                    </div>
+                    <div id="password-error" class="form-error">يرجى إدخال كلمة المرور</div>
+                </div>
+
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" name="remember">
+                        تذكرني
+                    </label>
+                    <a href="forgot-password.html" style="color:#E86130;font-size:13px;text-decoration:none;">نسيت كلمة المرور؟</a>
+                </div>
+
+                <button type="submit" class="btn-login">تسجيل الدخول</button>
+
+            </form>
+
+            <div class="login-footer">
+                ليس لديك حساب؟
+                <a href="register.html">إنشاء حساب</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // ===== Toggle Password =====
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // ===== Validate Login with Role Redirection =====
+        function validateLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            const alertBox = document.getElementById('login-alert');
+            const alertText = document.getElementById('alert-text');
+            
+            let isValid = true;
+            
+            // Reset errors
+            document.querySelectorAll('.form-error').forEach(function(el) {
+                el.classList.remove('show');
+            });
+            document.querySelectorAll('.form-control').forEach(function(el) {
+                el.classList.remove('error');
+            });
+            alertBox.style.display = 'none';
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email.value.trim() || !emailRegex.test(email.value.trim())) {
+                document.getElementById('email-error').classList.add('show');
+                email.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate password (minimum 6 characters)
+            if (!password.value.trim() || password.value.trim().length < 6) {
+                document.getElementById('password-error').classList.add('show');
+                password.classList.add('error');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                alertBox.style.display = 'block';
+                alertText.textContent = 'يرجى مراجعة البيانات المطلوبة.';
+                alertBox.style.background = '#fff1f0';
+                alertBox.style.border = '1px solid #f2c4c0';
+                alertBox.style.color = '#9d2d25';
+                return;
+            }
+            
+            // ===== ROLE BASED REDIRECTION =====
+            const emailValue = email.value.trim().toLowerCase();
+            
+            // Admin login
+            if (emailValue === 'admin@anagah.com') {
+                showSuccess('✅ مرحباً مدير النظام! جاري التحويل إلى لوحة التحكم...');
+                setTimeout(function() {
+                    window.location.href = 'admin/dashboard.html';
+                }, 1500);
+                return;
+            }
+            
+            // Manager login
+            if (emailValue === 'manager@anagah.com') {
+                showSuccess('✅ مرحباً مدير الفرع! جاري التحويل إلى لوحة المدير...');
+                setTimeout(function() {
+                    window.location.href = 'manager/dashboard.html';
+                }, 1500);
+                return;
+            }
+            
+            // Regular user (any other email)
+            showSuccess('✅ تم تسجيل الدخول بنجاح! جاري التحويل...');
+            setTimeout(function() {
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        // ===== Show Success Message =====
+        function showSuccess(message) {
+            const alertBox = document.getElementById('login-alert');
+            const alertText = document.getElementById('alert-text');
+            
+            alertBox.style.display = 'block';
+            alertBox.style.background = '#eff8f2';
+            alertBox.style.border = '1px solid #c6dfce';
+            alertBox.style.color = '#23613d';
+            alertText.textContent = message;
+            
+            // Disable button
+            document.querySelector('.btn-login').disabled = true;
+            document.querySelector('.btn-login').textContent = 'جاري التحويل...';
+        }
+
+        // ===== Enter key support =====
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                document.getElementById('login-form').dispatchEvent(new Event('submit'));
+            }
+        });
+
+        console.log('✨ أناقة - للفخامة عنوان ✨');
+        console.log('📧 admin@anagah.com → لوحة الإدارة');
+        console.log('📧 manager@anagah.com → لوحة المدير');
+        console.log('📧 أي بريد آخر → الصفحة الرئيسية');
+    </script>
+
+</body>
+</html>

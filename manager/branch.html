@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معلومات الفرع - المدير</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='%23E86130'/%3E%3Ctext x='60' y='28' text-anchor='middle' font-family='Arial' font-size='12' font-weight='700' fill='%23B58A3A' letter-spacing='2'%3Eد.ق.ل.ج.ل%3C/text%3E%3Ctext x='60' y='60' text-anchor='middle' font-family='Arial' font-size='22' font-weight='800' fill='%23FFFFFF' letter-spacing='3'%3EANAQAH%3C/text%3E%3C/svg%3E">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../webfonts/fontawesome-free-7.3.1-web/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .manager-wrapper { display: flex; min-height: 100vh; direction: rtl; }
+        .manager-sidebar { width: 260px; background: #454645; color: #FFFFFF; min-height: 100vh; position: fixed; right: 0; top: 0; bottom: 0; overflow-y: auto; z-index: 1000; transition: transform 0.3s ease; }
+        .manager-sidebar .sidebar-brand { padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); background: linear-gradient(135deg, #E86130 0%, #C94A1E 100%); text-align: center; }
+        .manager-sidebar .sidebar-brand a { display: flex; align-items: center; justify-content: center; gap: 10px; color: #FFFFFF; text-decoration: none; }
+        .manager-sidebar .sidebar-brand img { width: 36px; height: 36px; object-fit: contain; background: #FFFFFF; border-radius: 8px; padding: 4px; }
+        .manager-sidebar .sidebar-brand .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+        .manager-sidebar .sidebar-brand .brand-text .sub { font-size: 8px; font-weight: 700; color: #B58A3A; letter-spacing: 2px; }
+        .manager-sidebar .sidebar-brand .brand-text .main { font-size: 16px; font-weight: 800; color: #FFFFFF; letter-spacing: 2px; }
+        .manager-sidebar .sidebar-nav { padding: 16px 0; }
+        .manager-sidebar .sidebar-nav .nav-item { padding: 12px 20px; display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.6); transition: all 0.2s; border-right: 3px solid transparent; margin: 2px 8px; border-radius: 0 8px 8px 0; text-decoration: none; font-weight: 500; }
+        .manager-sidebar .sidebar-nav .nav-item:hover { background: rgba(255,255,255,0.08); color: #FFFFFF; }
+        .manager-sidebar .sidebar-nav .nav-item.active { background: rgba(232,97,48,0.15); color: #E86130; border-right-color: #E86130; }
+        .manager-sidebar .sidebar-nav .nav-item i { width: 20px; text-align: center; }
+        .manager-sidebar .sidebar-nav .nav-item .badge { background: #E86130; color: #FFFFFF; padding: 2px 10px; border-radius: 12px; font-size: 11px; margin-right: auto; font-weight: 600; }
+        .manager-sidebar .sidebar-nav hr { border-color: rgba(255,255,255,0.08); margin: 12px 20px; }
+        .manager-sidebar .sidebar-nav .branch-info { padding: 12px 20px; margin: 8px 12px; background: rgba(255,255,255,0.06); border-radius: 8px; }
+        .manager-sidebar .sidebar-nav .branch-info .label { font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; }
+        .manager-sidebar .sidebar-nav .branch-info .name { font-size: 14px; font-weight: 600; color: #FFFFFF; margin-top: 2px; }
+        .manager-sidebar .sidebar-nav .branch-info .region { font-size: 12px; color: rgba(255,255,255,0.5); }
+        .manager-main { margin-right: 260px; flex: 1; min-height: 100vh; background: #F5F4F3; }
+        .manager-topnav { background: #FFFFFF; padding: 12px 24px; box-shadow: 0 2px 4px rgba(69,70,69,0.05); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 999; border-bottom: 2px solid #F5F4F3; }
+        .manager-topnav .page-title { font-size: 20px; font-weight: 700; color: #454645; }
+        .manager-topnav .page-title span { color: #E86130; }
+        .manager-topnav .user-menu { display: flex; align-items: center; gap: 16px; }
+        .manager-topnav .user-menu .user-name { font-weight: 600; color: #454645; }
+        .manager-topnav .user-menu .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #E86130; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+        .manager-topnav .user-menu .user-branch { font-size: 13px; color: #888888; background: #F5F4F3; padding: 2px 12px; border-radius: 50px; }
+        .sidebar-toggle { display: none; background: none; border: none; font-size: 22px; color: #454645; cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: 0.2s; }
+        .sidebar-toggle:hover { background: #F5F4F3; color: #E86130; }
+        .manager-content { padding: 24px; }
+        .card { background: #FFFFFF; border-radius: 12px; padding: 24px; box-shadow: 0 2px 4px rgba(69,70,69,0.05); border: 1px solid #F5F4F3; margin-bottom: 20px; }
+        .badge { padding: 4px 14px; border-radius: 50px; font-size: 12px; font-weight: 600; display: inline-block; }
+        .badge-success { background: rgba(40,167,69,0.12); color: #28a745; }
+        .badge-danger { background: rgba(220,53,69,0.12); color: #dc3545; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .info-item { padding: 12px 0; border-bottom: 1px solid #F5F4F3; }
+        .info-item:last-child { border-bottom: none; }
+        .info-item .label { font-size: 12px; color: #888888; font-weight: 600; }
+        .info-item .value { font-size: 16px; color: #454645; font-weight: 600; margin-top: 2px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-top: 20px; }
+        .stat-card { background: #F5F4F3; border-radius: 10px; padding: 16px 20px; text-align: center; }
+        .stat-card .stat-number { font-size: 24px; font-weight: 800; color: #E86130; }
+        .stat-card .stat-label { color: #888888; font-size: 13px; }
+
+        @media (max-width: 768px) {
+            .manager-sidebar { transform: translateX(100%); }
+            .manager-sidebar.active { transform: translateX(0); }
+            .manager-main { margin-right: 0; }
+            .sidebar-toggle { display: block; }
+            .manager-topnav .page-title { font-size: 16px; }
+            .manager-topnav .user-menu .user-name { display: none; }
+            .manager-content { padding: 16px; }
+            .info-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="manager-wrapper">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="manager-sidebar" id="manager-sidebar">
+            <div class="sidebar-brand">
+                <a href="dashboard.html">
+                    <img src="../images/logo.png" alt="أناقة">
+                    <div class="brand-text">
+                        <span class="sub">د.ق.ل.ج.ل</span>
+                        <span class="main">ANAQAH</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="branch-info">
+                    <div class="label">الفرع</div>
+                    <div class="name">الفرع الرئيسي</div>
+                    <div class="region">الرياض</div>
+                </div>
+
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>لوحة التحكم</span>
+                </a>
+
+                <a href="appointments.html" class="nav-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>الحجوزات</span>
+                    <span class="badge">5</span>
+                </a>
+
+                <a href="branch.html" class="nav-item active">
+                    <i class="fas fa-store"></i>
+                    <span>معلومات الفرع</span>
+                </a>
+
+                <hr>
+
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>الملف الشخصي</span>
+                </a>
+
+                <a href="../index.html" class="nav-item" target="_blank">
+                    <i class="fas fa-globe"></i>
+                    <span>زيارة الموقع</span>
+                </a>
+
+                <a href="../login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- ===== MAIN ===== -->
+        <main class="manager-main">
+
+            <!-- ===== TOP NAV ===== -->
+            <nav class="manager-topnav">
+                <div style="display:flex;align-items:center;gap:16px;">
+                    <button class="sidebar-toggle" onclick="document.getElementById('manager-sidebar').classList.toggle('active')">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 class="page-title">معلومات <span>الفرع</span></h2>
+                </div>
+
+                <div class="user-menu">
+                    <span class="user-name">أحمد المدير</span>
+                    <span class="user-branch">الفرع الرئيسي</span>
+                    <div class="user-avatar">أ</div>
+                </div>
+            </nav>
+
+            <!-- ===== CONTENT ===== -->
+            <div class="manager-content">
+
+                <div class="card">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="label">اسم الفرع</div>
+                            <div class="value">الفرع الرئيسي</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="label">المنطقة</div>
+                            <div class="value">الرياض</div>
+                        </div>
+                        <div class="info-item" style="grid-column:1/-1;">
+                            <div class="label">العنوان</div>
+                            <div class="value">شارع الملك فهد، حي العليا، الرياض</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="label">وقت الدوام</div>
+                            <div class="value">08:00 - 20:00</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="label">مدة الموعد</div>
+                            <div class="value">60 دقيقة</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="label">الحد الأقصى للعملاء</div>
+                            <div class="value">2</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="label">الحالة</div>
+                            <div class="value"><span class="badge badge-success">نشط</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== إحصائيات المواعيد ===== -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">إجمالي المواعيد</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" style="color:#28a745;">6</div>
+                        <div class="stat-label">متاحة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" style="color:#dc3545;">2</div>
+                        <div class="stat-label">مكتملة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" style="color:#856404;">2</div>
+                        <div class="stat-label">محظورة</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('click', function(event) {
+            var sidebar = document.getElementById('manager-sidebar');
+            var toggle = document.querySelector('.sidebar-toggle');
+            if (window.innerWidth <= 768) {
+                if (sidebar && !sidebar.contains(event.target) && toggle && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('active');
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

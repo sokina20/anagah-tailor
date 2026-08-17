@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحجوزات - المدير</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='%23E86130'/%3E%3Ctext x='60' y='28' text-anchor='middle' font-family='Arial' font-size='12' font-weight='700' fill='%23B58A3A' letter-spacing='2'%3Eد.ق.ل.ج.ل%3C/text%3E%3Ctext x='60' y='60' text-anchor='middle' font-family='Arial' font-size='22' font-weight='800' fill='%23FFFFFF' letter-spacing='3'%3EANAQAH%3C/text%3E%3C/svg%3E">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../webfonts/fontawesome-free-7.3.1-web/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .manager-wrapper { display: flex; min-height: 100vh; direction: rtl; }
+        .manager-sidebar { width: 260px; background: #454645; color: #FFFFFF; min-height: 100vh; position: fixed; right: 0; top: 0; bottom: 0; overflow-y: auto; z-index: 1000; transition: transform 0.3s ease; }
+        .manager-sidebar .sidebar-brand { padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); background: linear-gradient(135deg, #E86130 0%, #C94A1E 100%); text-align: center; }
+        .manager-sidebar .sidebar-brand a { display: flex; align-items: center; justify-content: center; gap: 10px; color: #FFFFFF; text-decoration: none; }
+        .manager-sidebar .sidebar-brand img { width: 36px; height: 36px; object-fit: contain; background: #FFFFFF; border-radius: 8px; padding: 4px; }
+        .manager-sidebar .sidebar-brand .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+        .manager-sidebar .sidebar-brand .brand-text .sub { font-size: 8px; font-weight: 700; color: #B58A3A; letter-spacing: 2px; }
+        .manager-sidebar .sidebar-brand .brand-text .main { font-size: 16px; font-weight: 800; color: #FFFFFF; letter-spacing: 2px; }
+        .manager-sidebar .sidebar-nav { padding: 16px 0; }
+        .manager-sidebar .sidebar-nav .nav-item { padding: 12px 20px; display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.6); transition: all 0.2s; border-right: 3px solid transparent; margin: 2px 8px; border-radius: 0 8px 8px 0; text-decoration: none; font-weight: 500; }
+        .manager-sidebar .sidebar-nav .nav-item:hover { background: rgba(255,255,255,0.08); color: #FFFFFF; }
+        .manager-sidebar .sidebar-nav .nav-item.active { background: rgba(232,97,48,0.15); color: #E86130; border-right-color: #E86130; }
+        .manager-sidebar .sidebar-nav .nav-item i { width: 20px; text-align: center; }
+        .manager-sidebar .sidebar-nav .nav-item .badge { background: #E86130; color: #FFFFFF; padding: 2px 10px; border-radius: 12px; font-size: 11px; margin-right: auto; font-weight: 600; }
+        .manager-sidebar .sidebar-nav hr { border-color: rgba(255,255,255,0.08); margin: 12px 20px; }
+        .manager-sidebar .sidebar-nav .branch-info { padding: 12px 20px; margin: 8px 12px; background: rgba(255,255,255,0.06); border-radius: 8px; }
+        .manager-sidebar .sidebar-nav .branch-info .label { font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; }
+        .manager-sidebar .sidebar-nav .branch-info .name { font-size: 14px; font-weight: 600; color: #FFFFFF; margin-top: 2px; }
+        .manager-sidebar .sidebar-nav .branch-info .region { font-size: 12px; color: rgba(255,255,255,0.5); }
+        .manager-main { margin-right: 260px; flex: 1; min-height: 100vh; background: #F5F4F3; }
+        .manager-topnav { background: #FFFFFF; padding: 12px 24px; box-shadow: 0 2px 4px rgba(69,70,69,0.05); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 999; border-bottom: 2px solid #F5F4F3; }
+        .manager-topnav .page-title { font-size: 20px; font-weight: 700; color: #454645; }
+        .manager-topnav .page-title span { color: #E86130; }
+        .manager-topnav .user-menu { display: flex; align-items: center; gap: 16px; }
+        .manager-topnav .user-menu .user-name { font-weight: 600; color: #454645; }
+        .manager-topnav .user-menu .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #E86130; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+        .manager-topnav .user-menu .user-branch { font-size: 13px; color: #888888; background: #F5F4F3; padding: 2px 12px; border-radius: 50px; }
+        .sidebar-toggle { display: none; background: none; border: none; font-size: 22px; color: #454645; cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: 0.2s; }
+        .sidebar-toggle:hover { background: #F5F4F3; color: #E86130; }
+        .manager-content { padding: 24px; }
+        .card { background: #FFFFFF; border-radius: 12px; padding: 24px; box-shadow: 0 2px 4px rgba(69,70,69,0.05); border: 1px solid #F5F4F3; margin-bottom: 20px; }
+        .table-responsive { overflow-x: auto; }
+        .table { width: 100%; border-collapse: collapse; }
+        .table th { background: #F5F4F3; color: #5A5A5A; font-weight: 600; padding: 10px 14px; text-align: right; font-size: 13px; border-bottom: 2px solid #D3D0CE; }
+        .table td { padding: 10px 14px; border-bottom: 1px solid #F5F4F3; color: #454645; }
+        .table tr:hover td { background: #F5F4F3; }
+        .badge { padding: 4px 14px; border-radius: 50px; font-size: 12px; font-weight: 600; display: inline-block; }
+        .badge-primary { background: rgba(232,97,48,0.12); color: #E86130; }
+        .badge-success { background: rgba(40,167,69,0.12); color: #28a745; }
+        .badge-danger { background: rgba(220,53,69,0.12); color: #dc3545; }
+        .badge-warning { background: rgba(255,193,7,0.12); color: #856404; }
+        .btn-view { background: #E86130; color: #FFFFFF; width: 34px; height: 34px; border-radius: 8px; border: none; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-view:hover { background: #C94A1E; transform: scale(1.05); }
+        .btn-complete { background: #28a745; color: #FFFFFF; width: 34px; height: 34px; border-radius: 8px; border: none; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-complete:hover { background: #218838; transform: scale(1.05); }
+        .btn-cancel { background: #dc3545; color: #FFFFFF; width: 34px; height: 34px; border-radius: 8px; border: none; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-cancel:hover { background: #c82333; transform: scale(1.05); }
+        .action-buttons { display: flex; gap: 6px; }
+
+        /* ===== Filter Bar ===== */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 16px 20px;
+            background: #F5F4F3;
+            border-radius: 12px;
+            align-items: center;
+        }
+        .filter-bar .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .filter-bar .filter-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #454645;
+            white-space: nowrap;
+        }
+        .filter-bar .filter-group input,
+        .filter-bar .filter-group select {
+            padding: 6px 12px;
+            border: 2px solid #D3D0CE;
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: inherit;
+            background: #FFFFFF;
+            color: #454645;
+            outline: none;
+            transition: 0.2s;
+            min-width: 120px;
+        }
+        .filter-bar .filter-group input:focus,
+        .filter-bar .filter-group select:focus {
+            border-color: #E86130;
+            box-shadow: 0 0 0 3px rgba(232,97,48,0.08);
+        }
+        .filter-bar .btn-filter {
+            background: #E86130;
+            color: #FFFFFF;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .filter-bar .btn-filter:hover {
+            background: #C94A1E;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232,97,48,0.2);
+        }
+        .filter-bar .btn-reset {
+            background: #F5F4F3;
+            color: #454645;
+            border: 2px solid #D3D0CE;
+            padding: 6px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .filter-bar .btn-reset:hover {
+            background: #D3D0CE;
+            transform: translateY(-2px);
+        }
+        .filter-bar .search-input {
+            flex: 1;
+            min-width: 180px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #FFFFFF;
+            border: 2px solid #D3D0CE;
+            border-radius: 8px;
+            padding: 0 12px;
+            transition: 0.2s;
+        }
+        .filter-bar .search-input:focus-within {
+            border-color: #E86130;
+            box-shadow: 0 0 0 3px rgba(232,97,48,0.08);
+        }
+        .filter-bar .search-input i {
+            color: #888888;
+            font-size: 14px;
+        }
+        .filter-bar .search-input input {
+            border: none;
+            padding: 6px 0;
+            font-size: 13px;
+            font-family: inherit;
+            color: #454645;
+            outline: none;
+            width: 100%;
+            background: transparent;
+        }
+        .filter-bar .search-input input::placeholder {
+            color: #D3D0CE;
+        }
+
+        @media (max-width: 768px) {
+            .manager-sidebar { transform: translateX(100%); }
+            .manager-sidebar.active { transform: translateX(0); }
+            .manager-main { margin-right: 0; }
+            .sidebar-toggle { display: block; }
+            .manager-topnav .page-title { font-size: 16px; }
+            .manager-topnav .user-menu .user-name { display: none; }
+            .manager-content { padding: 16px; }
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px 16px;
+            }
+            .filter-bar .filter-group {
+                flex-wrap: wrap;
+            }
+            .filter-bar .filter-group input,
+            .filter-bar .filter-group select {
+                min-width: 100%;
+            }
+            .filter-bar .search-input {
+                min-width: 100%;
+            }
+            .btn-filter, .btn-reset {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="manager-wrapper">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="manager-sidebar" id="manager-sidebar">
+            <div class="sidebar-brand">
+                <a href="dashboard.html">
+                    <img src="../images/logo.png" alt="أناقة">
+                    <div class="brand-text">
+                        <span class="sub">د.ق.ل.ج.ل</span>
+                        <span class="main">ANAQAH</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="branch-info">
+                    <div class="label">الفرع</div>
+                    <div class="name">الفرع الرئيسي</div>
+                    <div class="region">الرياض</div>
+                </div>
+
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>لوحة التحكم</span>
+                </a>
+
+                <a href="appointments.html" class="nav-item active">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>الحجوزات</span>
+                    <span class="badge">5</span>
+                </a>
+
+                <a href="branch.html" class="nav-item">
+                    <i class="fas fa-store"></i>
+                    <span>معلومات الفرع</span>
+                </a>
+
+                <hr>
+
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>الملف الشخصي</span>
+                </a>
+
+                <a href="../index.html" class="nav-item" target="_blank">
+                    <i class="fas fa-globe"></i>
+                    <span>زيارة الموقع</span>
+                </a>
+
+                <a href="../login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- ===== MAIN ===== -->
+        <main class="manager-main">
+
+            <!-- ===== TOP NAV ===== -->
+            <nav class="manager-topnav">
+                <div style="display:flex;align-items:center;gap:16px;">
+                    <button class="sidebar-toggle" onclick="document.getElementById('manager-sidebar').classList.toggle('active')">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 class="page-title">إدارة <span>الحجوزات</span></h2>
+                </div>
+
+                <div class="user-menu">
+                    <span class="user-name">أحمد المدير</span>
+                    <span class="user-branch">الفرع الرئيسي</span>
+                    <div class="user-avatar">أ</div>
+                </div>
+            </nav>
+
+            <!-- ===== CONTENT ===== -->
+            <div class="manager-content">
+
+                <!-- ===== FILTER BAR ===== -->
+                <div class="filter-bar">
+                    <div class="search-input">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="بحث عن عميل أو رقم حجز...">
+                    </div>
+
+                    <div class="filter-group">
+                        <label>الحالة:</label>
+                        <select id="statusFilter">
+                            <option value="">الكل</option>
+                            <option value="confirmed">مؤكد</option>
+                            <option value="completed">مكتمل</option>
+                            <option value="cancelled">ملغي</option>
+                            <option value="expired">منتهي</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>التاريخ من:</label>
+                        <input type="date" id="dateFrom">
+                    </div>
+
+                    <div class="filter-group">
+                        <label>إلى:</label>
+                        <input type="date" id="dateTo">
+                    </div>
+
+                    <button class="btn-filter" onclick="applyFilters()">
+                        <i class="fas fa-filter"></i> تصفية
+                    </button>
+                    <button class="btn-reset" onclick="resetFilters()">
+                        <i class="fas fa-undo"></i> إعادة تعيين
+                    </button>
+                </div>
+
+                <!-- ===== TABLE ===== -->
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="table" id="appointmentsTable">
+                            <thead>
+                                <tr>
+                                    <th>رقم الحجز</th>
+                                    <th>العميل</th>
+                                    <th>التاريخ</th>
+                                    <th>الوقت</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <tr>
+                                    <td><strong>BK-0005</strong></td>
+                                    <td>أحمد محمد</td>
+                                    <td>15 أغسطس 2026</td>
+                                    <td>10:00</td>
+                                    <td><span class="badge badge-primary">مؤكد</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-view"><i class="fas fa-eye"></i></button>
+                                            <button class="btn-complete"><i class="fas fa-check"></i></button>
+                                            <button class="btn-cancel"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>BK-0004</strong></td>
+                                    <td>سارة علي</td>
+                                    <td>14 أغسطس 2026</td>
+                                    <td>14:30</td>
+                                    <td><span class="badge badge-success">مكتمل</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-view"><i class="fas fa-eye"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>BK-0003</strong></td>
+                                    <td>خالد عبدالله</td>
+                                    <td>14 أغسطس 2026</td>
+                                    <td>09:00</td>
+                                    <td><span class="badge badge-danger">ملغي</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-view"><i class="fas fa-eye"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>BK-0002</strong></td>
+                                    <td>نورة سعد</td>
+                                    <td>13 أغسطس 2026</td>
+                                    <td>11:00</td>
+                                    <td><span class="badge badge-primary">مؤكد</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-view"><i class="fas fa-eye"></i></button>
+                                            <button class="btn-complete"><i class="fas fa-check"></i></button>
+                                            <button class="btn-cancel"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>BK-0001</strong></td>
+                                    <td>فهد يوسف</td>
+                                    <td>13 أغسطس 2026</td>
+                                    <td>16:00</td>
+                                    <td><span class="badge badge-warning">منتهي</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-view"><i class="fas fa-eye"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        // ===== Filter Functions =====
+        function applyFilters() {
+            const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
+            const statusVal = document.getElementById('statusFilter').value;
+            const dateFrom = document.getElementById('dateFrom').value;
+            const dateTo = document.getElementById('dateTo').value;
+
+            const rows = document.querySelectorAll('#tableBody tr');
+
+            rows.forEach(row => {
+                let show = true;
+                const cells = row.querySelectorAll('td');
+                
+                // رقم الحجز (cell 0)
+                const bookingNumber = cells[0] ? cells[0].textContent.toLowerCase() : '';
+                // اسم العميل (cell 1)
+                const customerName = cells[1] ? cells[1].textContent.toLowerCase() : '';
+                // التاريخ (cell 2)
+                const dateText = cells[2] ? cells[2].textContent : '';
+                // الحالة (cell 4)
+                const statusText = cells[4] ? cells[4].textContent.trim() : '';
+
+                // Search filter
+                if (searchVal) {
+                    if (!bookingNumber.includes(searchVal) && !customerName.includes(searchVal)) {
+                        show = false;
+                    }
+                }
+
+                // Status filter
+                if (statusVal) {
+                    const statusMap = {
+                        'confirmed': 'مؤكد',
+                        'completed': 'مكتمل',
+                        'cancelled': 'ملغي',
+                        'expired': 'منتهي'
+                    };
+                    if (statusText !== statusMap[statusVal]) {
+                        show = false;
+                    }
+                }
+
+                // Date from filter
+                if (dateFrom && show) {
+                    const rowDate = convertToDate(dateText);
+                    const fromDate = new Date(dateFrom);
+                    if (rowDate < fromDate) {
+                        show = false;
+                    }
+                }
+
+                // Date to filter
+                if (dateTo && show) {
+                    const rowDate = convertToDate(dateText);
+                    const toDate = new Date(dateTo);
+                    if (rowDate > toDate) {
+                        show = false;
+                    }
+                }
+
+                row.style.display = show ? '' : 'none';
+            });
+        }
+
+        function convertToDate(dateText) {
+            // Convert "15 أغسطس 2026" to Date object
+            const months = {
+                'يناير': 0, 'فبراير': 1, 'مارس': 2, 'أبريل': 3, 'مايو': 4, 'يونيو': 5,
+                'يوليو': 6, 'أغسطس': 7, 'سبتمبر': 8, 'أكتوبر': 9, 'نوفمبر': 10, 'ديسمبر': 11
+            };
+            
+            const parts = dateText.trim().split(' ');
+            if (parts.length === 3) {
+                const day = parseInt(parts[0]);
+                const month = months[parts[1]];
+                const year = parseInt(parts[2]);
+                if (!isNaN(day) && month !== undefined && !isNaN(year)) {
+                    return new Date(year, month, day);
+                }
+            }
+            return new Date(0);
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('dateFrom').value = '';
+            document.getElementById('dateTo').value = '';
+            
+            document.querySelectorAll('#tableBody tr').forEach(row => {
+                row.style.display = '';
+            });
+        }
+
+        // ===== Real-time search =====
+        document.getElementById('searchInput').addEventListener('input', function() {
+            applyFilters();
+        });
+
+        document.getElementById('statusFilter').addEventListener('change', function() {
+            applyFilters();
+        });
+
+        document.getElementById('dateFrom').addEventListener('change', function() {
+            applyFilters();
+        });
+
+        document.getElementById('dateTo').addEventListener('change', function() {
+            applyFilters();
+        });
+
+        // ===== Sidebar toggle =====
+        document.addEventListener('click', function(event) {
+            var sidebar = document.getElementById('manager-sidebar');
+            var toggle = document.querySelector('.sidebar-toggle');
+            if (window.innerWidth <= 768) {
+                if (sidebar && !sidebar.contains(event.target) && toggle && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('active');
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

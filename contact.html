@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - أناقة</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='%23E86130'/%3E%3Ctext x='60' y='28' text-anchor='middle' font-family='Arial' font-size='12' font-weight='700' fill='%23B58A3A' letter-spacing='2'%3Eد.ق.ل.ج.ل%3C/text%3E%3Ctext x='60' y='60' text-anchor='middle' font-family='Arial' font-size='22' font-weight='800' fill='%23FFFFFF' letter-spacing='3'%3EANAQAH%3C/text%3E%3C/svg%3E">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ===== Font Awesome ===== -->
+    <link rel="stylesheet" href="webfonts/fontawesome-free-7.3.1-web/css/all.min.css">
+
+    
+    <!-- ===== CSS ===== -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .contact-page {
+            min-height: 100vh;
+            background: #F5F4F3;
+            padding: 60px 20px 80px;
+        }
+        .contact-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .contact-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .contact-header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #454645;
+            margin-bottom: 12px;
+        }
+        .contact-header h1 span {
+            color: #E86130;
+        }
+        .contact-header p {
+            color: #888888;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .contact-info {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 4px 20px rgba(69, 70, 69, 0.06);
+            border: 1px solid #F5F4F3;
+        }
+        .contact-info h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #454645;
+            margin-bottom: 24px;
+        }
+        .contact-info h2 span {
+            color: #E86130;
+        }
+        .contact-item-box {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid #F5F4F3;
+        }
+        .contact-item-box:last-child {
+            border-bottom: 0;
+        }
+        .contact-item-box .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #F5F4F3;
+            color: #E86130;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .contact-item-box .label {
+            font-size: 12px;
+            color: #888888;
+            font-weight: 600;
+        }
+        .contact-item-box .value {
+            font-size: 16px;
+            color: #454645;
+            font-weight: 500;
+        }
+        .contact-item-box .value a {
+            color: #454645;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .contact-item-box .value a:hover {
+            color: #E86130;
+        }
+        .contact-form-box {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 4px 20px rgba(69, 70, 69, 0.06);
+            border: 1px solid #F5F4F3;
+        }
+        .contact-form-box h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #454645;
+            margin-bottom: 24px;
+        }
+        .contact-form-box h2 span {
+            color: #E86130;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #454645;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .form-group label .required {
+            color: #E86130;
+        }
+        .form-control {
+            width: 100%;
+            height: 44px;
+            padding: 0 14px;
+            border: 2px solid #D3D0CE;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: #454645;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        .form-control:focus {
+            border-color: #E86130;
+            box-shadow: 0 0 0 4px rgba(232, 97, 48, 0.08);
+        }
+        .form-control.error {
+            border-color: #dc3545;
+        }
+        textarea.form-control {
+            height: 120px;
+            padding-top: 12px;
+            resize: vertical;
+        }
+        .form-error {
+            display: none;
+            margin-top: 4px;
+            color: #dc3545;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .form-error.show {
+            display: block;
+        }
+        .btn-submit {
+            width: 100%;
+            height: 48px;
+            border: 0;
+            border-radius: 10px;
+            background: #E86130;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            box-shadow: 0 4px 16px rgba(232, 97, 48, 0.2);
+        }
+        .btn-submit:hover {
+            background: #C94A1E;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(232, 97, 48, 0.3);
+        }
+        .social-footer {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #F5F4F3;
+        }
+        .social-footer h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #454645;
+            margin-bottom: 12px;
+        }
+        .social-footer .social-links {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-start;
+        }
+        .social-footer .social-links .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #F5F4F3;
+            color: #454645;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .social-footer .social-links .social-link:hover {
+            background: #E86130;
+            color: #FFFFFF;
+        }
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .contact-header h1 {
+                font-size: 28px;
+            }
+            .contact-info, .contact-form-box {
+                padding: 24px 16px;
+            }
+            .social-footer .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+        <nav class="nav-container">
+            <div class="logo-container">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logo.png" alt="أناقة" class="logo-img">
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">الرئيسية</a>
+                <a href="branches.html" class="nav-link">الفروع</a>
+                <a href="my-bookings.html" class="nav-link">حجوزاتي</a>
+                <a href="about.html" class="nav-link">عن الشركة</a>
+                <a href="contact.html" class="nav-link active">تواصل معنا</a>
+            </div>
+            <div class="nav-actions">
+                <a href="booking.html" class="btn-booking">احجز موعدك</a>
+                <a href="login.html" class="btn-login">
+                    <i class="fas fa-right-to-bracket"></i>
+                    <span>تسجيل الدخول</span>
+                </a>
+                <button class="btn-mobile" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="mobile-menu">
+            <div class="mobile-menu-content">
+                <a href="index.html" class="mobile-link">الرئيسية</a>
+                <a href="branches.html" class="mobile-link">الفروع</a>
+                <a href="my-bookings.html" class="mobile-link">حجوزاتي</a>
+                <a href="about.html" class="mobile-link">عن الشركة</a>
+                <a href="contact.html" class="mobile-link">تواصل معنا</a>
+                <a href="booking.html" class="mobile-booking">احجز موعدك</a>
+                <hr>
+                <a href="login.html" class="mobile-link" style="color:#E86130;">تسجيل الدخول</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="contact-page">
+        <div class="contact-wrapper">
+
+            <div class="contact-header">
+                <span style="color:#E86130;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;">
+                    <i class="fas fa-phone" style="margin-left:8px;"></i> تواصل معنا
+                </span>
+                <h1><span>تواصل</span> معنا</h1>
+                <p>نحن هنا لخدمتك، تواصل معنا بأي استفسار أو ملاحظة</p>
+            </div>
+
+            <div class="contact-grid">
+
+                <!-- معلومات الاتصال -->
+                <div class="contact-info">
+                    <h2><span>معلومات</span> الاتصال</h2>
+
+                    <div class="contact-item-box">
+                        <div class="icon-box"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <div class="label">رقم الهاتف</div>
+                            <div class="value"><a href="tel:+966500000000">+966 50 000 0000</a></div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item-box">
+                        <div class="icon-box"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <div class="label">البريد الإلكتروني</div>
+                            <div class="value"><a href="mailto:info@anagah.com">info@anagah.com</a></div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item-box">
+                        <div class="icon-box"><i class="fas fa-location-dot"></i></div>
+                        <div>
+                            <div class="label">العنوان</div>
+                            <div class="value">الرياض، المملكة العربية السعودية</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item-box">
+                        <div class="icon-box"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <div class="label">أوقات العمل</div>
+                            <div class="value">08:00 - 20:00 (الأحد - الخميس)</div>
+                        </div>
+                    </div>
+
+                    <div class="social-footer">
+                        <h3>تابعنا</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-snapchat-ghost"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نموذج الاتصال -->
+                <div class="contact-form-box">
+                    <h2>أرسل <span>رسالة</span></h2>
+
+                    <form id="contact-form" onsubmit="validateForm(event)">
+                        <div class="form-group">
+                            <label>الاسم الكامل <span class="required">*</span></label>
+                            <input type="text" id="full_name" class="form-control" placeholder="أدخل اسمك الكامل">
+                            <div id="name-error" class="form-error">يرجى إدخال الاسم الكامل</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>البريد الإلكتروني <span class="required">*</span></label>
+                            <input type="email" id="email" class="form-control" placeholder="example@email.com">
+                            <div id="email-error" class="form-error">يرجى إدخال بريد إلكتروني صحيح</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>رقم الجوال</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="05XXXXXXXX" maxlength="10">
+                            <div id="phone-error" class="form-error">يرجى إدخال رقم جوال صحيح</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>الموضوع <span class="required">*</span></label>
+                            <input type="text" id="subject" class="form-control" placeholder="موضوع الرسالة">
+                            <div id="subject-error" class="form-error">يرجى إدخال موضوع الرسالة</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>الرسالة <span class="required">*</span></label>
+                            <textarea id="message" class="form-control" placeholder="اكتب رسالتك هنا..."></textarea>
+                            <div id="message-error" class="form-error">يرجى كتابة رسالة لا تقل عن 10 أحرف</div>
+                        </div>
+
+                        <button type="submit" class="btn-submit">إرسال</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <a href="index.html" class="footer-logo">
+                    <img src="images/logo.png" alt="أناقة">
+                </a>
+                <p class="footer-description">
+                    أناقة للخياطة تقدم لكم خدمات الخياطة والتفصيل
+                    بجودة عالية واهتمام بأدق التفاصيل.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-snapchat-ghost"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">روابط سريعة</h4>
+                <a href="index.html" class="footer-link"><i class="fas fa-chevron-left"></i> الرئيسية</a>
+                <a href="branches.html" class="footer-link"><i class="fas fa-chevron-left"></i> فروعنا</a>
+                <a href="my-bookings.html" class="footer-link"><i class="fas fa-chevron-left"></i> حجوزاتي</a>
+                <a href="about.html" class="footer-link"><i class="fas fa-chevron-left"></i> عن الشركة</a>
+                <a href="contact.html" class="footer-link"><i class="fas fa-chevron-left"></i> تواصل معنا</a>
+                <a href="booking.html" class="footer-link"><i class="fas fa-chevron-left"></i> حجز موعد</a>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">خدماتنا</h4>
+                <div class="footer-service"><i class="fas fa-scissors"></i> الخياطة والتفصيل</div>
+                <div class="footer-service"><i class="fas fa-shirt"></i> تفصيل الملابس</div>
+                <div class="footer-service"><i class="fas fa-ruler-combined"></i> أخذ المقاسات</div>
+                <div class="footer-service"><i class="fas fa-star"></i> جودة وأناقة</div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">تواصل معنا</h4>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <span>الهاتف</span>
+                        <a href="tel:+966500000000">+966 50 000 0000</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <span>البريد الإلكتروني</span>
+                        <a href="mailto:info@anagah.com">info@anagah.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-location-dot"></i>
+                    <div>
+                        <span>العنوان</span>
+                        <span>الرياض، المملكة العربية السعودية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p>&copy; 2026 أناقة للخياطة. جميع الحقوق محفوظة.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <span>|</span>
+                    <a href="#">الشروط والأحكام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

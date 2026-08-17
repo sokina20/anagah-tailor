@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أناقة - للفخامة عنوان</title>
+    
+    <!-- ===== Favicon ===== -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='%23E86130'/%3E%3Ctext x='60' y='28' text-anchor='middle' font-family='Arial' font-size='12' font-weight='700' fill='%23B58A3A' letter-spacing='2'%3Eد.ق.ل.ج.ل%3C/text%3E%3Ctext x='60' y='60' text-anchor='middle' font-family='Arial' font-size='22' font-weight='800' fill='%23FFFFFF' letter-spacing='3'%3EANAQAH%3C/text%3E%3C/svg%3E">
+    
+    <!-- ===== Fonts ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ===== Font Awesome (محلي) ===== -->
+    <link rel="stylesheet" href="webfonts/fontawesome-free-7.3.1-web/css/all.min.css">
+    
+    <!-- ===== CSS ===== -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- HEADER -->
+    <!-- ============================================================ -->
+
+    <header class="site-header">
+        <nav class="nav-container">
+            <!-- Logo -->
+            <div class="logo-container">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logo.png" alt="أناقة" class="logo-img">
+                </a>
+            </div>
+
+            <!-- روابط الديسكتوب -->
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">الرئيسية</a>
+                <a href="branches.html" class="nav-link">الفروع</a>
+                 <a href="my-bookings.html" class="nav-link">حجوزاتي</a>
+                <a href="about.html" class="nav-link">عن الشركة</a>
+                <a href="contact.html" class="nav-link">تواصل معنا</a>
+            </div>
+
+            <!-- الأزرار -->
+            <div class="nav-actions">
+                <a href="booking.html" class="btn-booking">احجز موعدك</a>
+                <a href="login.html" class="btn-login">
+                    <i class="fas fa-right-to-bracket"></i>
+                    <span>تسجيل الدخول</span>
+                </a>
+                <button class="btn-mobile" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- القائمة الجانبية (موبايل) -->
+        <div id="mobile-menu" class="mobile-menu">
+            <div class="mobile-menu-content">
+                <a href="index.html" class="mobile-link">الرئيسية</a>
+                <a href="branches.html" class="mobile-link">الفروع</a>
+                <a href="my-bookings.html" class="mobile-link">حجوزاتي</a>
+                <a href="about.html" class="mobile-link">عن الشركة</a>
+                <a href="contact.html" class="mobile-link">تواصل معنا</a>
+                <a href="booking.html" class="mobile-booking">احجز موعدك</a>
+                <hr>
+                <a href="login.html" class="mobile-link" style="color:#E86130;">تسجيل الدخول</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- HERO SECTION -->
+    <!-- ============================================================ -->
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    أناقة <span class="highlight">تُفصّل</span> على مقاسك
+                </h1>
+                <p class="hero-description">
+                    احجز موعدك في الفرع المناسب واختر الوقت المتاح بكل سهولة.
+                    نقدم لك أفضل خدمة خياطة في المملكة العربية السعودية.
+                </p>
+                <div class="hero-buttons">
+                    <a href="booking.html" class="btn-primary btn-large">
+                        احجز موعدك الآن
+                    </a>
+                    <a href="branches.html" class="btn-secondary btn-large">
+                        استعراض الفروع
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- BRANCHES SECTION -->
+    <!-- ============================================================ -->
+
+    <section class="branches-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">فروعنا</span>
+                <h2 class="section-title">اختر الفرع الأقرب إليك</h2>
+                <p class="section-description">احجز موعدك بسهولة في أي من فروعنا المنتشرة</p>
+            </div>
+
+            <div class="branches-grid">
+                <!-- الفرع 1 -->
+                <div class="branch-card">
+                    <div class="branch-header">
+                        <div>
+                            <h3 class="branch-name">الفرع الرئيسي</h3>
+                            <span class="branch-region">الرياض</span>
+                        </div>
+                        <span class="branch-status">نشط</span>
+                    </div>
+                    <p class="branch-address">شارع الملك فهد، حي العليا، الرياض</p>
+                    <div class="branch-footer">
+                        <span class="branch-time">08:00 AM - 08:00 PM</span>
+                        <a href="booking.html?branch=1" class="btn-book">احجز الآن</a>
+                    </div>
+                </div>
+
+                <!-- الفرع 2 -->
+                <div class="branch-card">
+                    <div class="branch-header">
+                        <div>
+                            <h3 class="branch-name">فرع جدة</h3>
+                            <span class="branch-region">جدة</span>
+                        </div>
+                        <span class="branch-status">نشط</span>
+                    </div>
+                    <p class="branch-address">شارع التحلية، حي الروضة، جدة</p>
+                    <div class="branch-footer">
+                        <span class="branch-time">09:00 AM - 10:00 PM</span>
+                        <a href="booking.html?branch=2" class="btn-book">احجز الآن</a>
+                    </div>
+                </div>
+
+                <!-- الفرع 3 -->
+                <div class="branch-card">
+                    <div class="branch-header">
+                        <div>
+                            <h3 class="branch-name">فرع الدمام</h3>
+                            <span class="branch-region">الدمام</span>
+                        </div>
+                        <span class="branch-status">نشط</span>
+                    </div>
+                    <p class="branch-address">شارع الأمير محمد بن فهد، حي الشاطئ، الدمام</p>
+                    <div class="branch-footer">
+                        <span class="branch-time">08:00 AM - 09:00 PM</span>
+                        <a href="booking.html?branch=3" class="btn-book">احجز الآن</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="branches-more">
+                <a href="branches.html" class="link-more">عرض جميع الفروع <i class="fas fa-arrow-left"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- STEPS SECTION -->
+    <!-- ============================================================ -->
+
+    <section class="steps-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">خطوات بسيطة</span>
+                <h2 class="section-title">كيف تحجز موعدك؟</h2>
+                <p class="section-description">احجز موعدك في 4 خطوات سهلة وسريعة</p>
+            </div>
+
+            <div class="steps-grid">
+                <!-- الخطوة 1 -->
+                <div class="step-card">
+                    <div class="step-icon">
+                        <span class="step-number">1</span>
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h4 class="step-title">اختر المنطقة</h4>
+                    <p class="step-description">حدد المنطقة التي تريد زيارتها</p>
+                </div>
+
+                <!-- الخطوة 2 -->
+                <div class="step-card">
+                    <div class="step-icon">
+                        <span class="step-number">2</span>
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h4 class="step-title">اختر الفرع</h4>
+                    <p class="step-description">اختر الفرع المناسب لك</p>
+                </div>
+
+                <!-- الخطوة 3 -->
+                <div class="step-card">
+                    <div class="step-icon">
+                        <span class="step-number">3</span>
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <h4 class="step-title">اختر الموعد</h4>
+                    <p class="step-description">حدد التاريخ والوقت المناسب</p>
+                </div>
+
+                <!-- الخطوة 4 -->
+                <div class="step-card">
+                    <div class="step-icon">
+                        <span class="step-number">4</span>
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h4 class="step-title">تأكيد الحجز</h4>
+                    <p class="step-description">أدخل بياناتك وأكد الحجز</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FOOTER -->
+    <!-- ============================================================ -->
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- معلومات الشركة -->
+            <div class="footer-col">
+                <a href="index.html" class="footer-logo">
+                    <img src="images/logo.png" alt="أناقة">
+                </a>
+                <p class="footer-description">
+                    أناقة للخياطة تقدم لكم خدمات الخياطة والتفصيل
+                    بجودة عالية واهتمام بأدق التفاصيل.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-snapchat-ghost"></i></a>
+                </div>
+            </div>
+
+            <!-- روابط سريعة -->
+            <div class="footer-col">
+                <h4 class="footer-title">روابط سريعة</h4>
+                <a href="index.html" class="footer-link"><i class="fas fa-chevron-left"></i> الرئيسية</a>
+                <a href="branches.html" class="footer-link"><i class="fas fa-chevron-left"></i> فروعنا</a>
+                <a href="my-bookings.html" class="footer-link"><i class="fas fa-chevron-left"></i> حجوزاتي</a>
+                <a href="about.html" class="footer-link"><i class="fas fa-chevron-left"></i> عن الشركة</a>
+                <a href="contact.html" class="footer-link"><i class="fas fa-chevron-left"></i> تواصل معنا</a>
+                <a href="booking.html" class="footer-link"><i class="fas fa-chevron-left"></i> حجز موعد</a>
+            </div>
+
+            <!-- خدماتنا -->
+            <div class="footer-col">
+                <h4 class="footer-title">خدماتنا</h4>
+                <div class="footer-service"><i class="fas fa-scissors"></i> الخياطة والتفصيل</div>
+                <div class="footer-service"><i class="fas fa-shirt"></i> تفصيل الملابس</div>
+                <div class="footer-service"><i class="fas fa-ruler-combined"></i> أخذ المقاسات</div>
+                <div class="footer-service"><i class="fas fa-star"></i> جودة وأناقة</div>
+            </div>
+
+            <!-- تواصل معنا -->
+            <div class="footer-col">
+                <h4 class="footer-title">تواصل معنا</h4>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <span>الهاتف</span>
+                        <a href="tel:+966500000000">+966 50 000 0000</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <span>البريد الإلكتروني</span>
+                        <a href="mailto:info@anagah.com">info@anagah.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-location-dot"></i>
+                    <div>
+                        <span>العنوان</span>
+                        <span>الرياض، المملكة العربية السعودية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الأسفل -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p>&copy; 2026 أناقة للخياطة. جميع الحقوق محفوظة.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <span>|</span>
+                    <a href="#">الشروط والأحكام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================================================ -->
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

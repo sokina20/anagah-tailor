@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجوزاتي - أناقة</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='%23E86130'/%3E%3Ctext x='60' y='28' text-anchor='middle' font-family='Arial' font-size='12' font-weight='700' fill='%23B58A3A' letter-spacing='2'%3Eد.ق.ل.ج.ل%3C/text%3E%3Ctext x='60' y='60' text-anchor='middle' font-family='Arial' font-size='22' font-weight='800' fill='%23FFFFFF' letter-spacing='3'%3EANAQAH%3C/text%3E%3C/svg%3E">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="webfonts/fontawesome-free-7.3.1-web/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .bookings-page {
+            min-height: 100vh;
+            background: #F5F4F3;
+            padding: 40px 20px 60px;
+            direction: rtl;
+        }
+        .bookings-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .bookings-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .bookings-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #454645;
+            margin-bottom: 8px;
+        }
+        .bookings-header h1 span {
+            color: #E86130;
+        }
+        .bookings-header p {
+            color: #888888;
+            font-size: 16px;
+        }
+
+        /* ===== Stats ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+        .stat-box {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 16px 20px;
+            text-align: center;
+            border: 1px solid #F5F4F3;
+            transition: all 0.3s;
+        }
+        .stat-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(69,70,69,0.08);
+            border-color: #DF9B7D;
+        }
+        .stat-box .number {
+            font-size: 26px;
+            font-weight: 800;
+            color: #E86130;
+            line-height: 1.2;
+        }
+        .stat-box .label {
+            font-size: 13px;
+            color: #888888;
+            margin-top: 4px;
+        }
+        .stat-box .number.green { color: #28a745; }
+        .stat-box .number.red { color: #dc3545; }
+        .stat-box .number.gold { color: #B58A3A; }
+
+        /* ===== Card ===== */
+        .card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(69,70,69,0.06);
+            border: 1px solid #F5F4F3;
+            margin-bottom: 20px;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #454645;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #F5F4F3;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-title .count {
+            background: #E86130;
+            color: #FFFFFF;
+            font-size: 13px;
+            padding: 0 10px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        /* ===== Table ===== */
+        .table-responsive {
+            overflow-x: auto;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table th {
+            background: #F5F4F3;
+            color: #5A5A5A;
+            font-weight: 600;
+            padding: 10px 14px;
+            text-align: right;
+            font-size: 13px;
+            border-bottom: 2px solid #D3D0CE;
+        }
+        .table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #F5F4F3;
+            color: #454645;
+            font-size: 14px;
+        }
+        .table tr:hover td {
+            background: #F5F4F3;
+        }
+        .table .booking-number {
+            font-weight: 700;
+            color: #E86130;
+        }
+
+        /* ===== Badge ===== */
+        .badge {
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .badge-primary { background: rgba(232,97,48,0.12); color: #E86130; }
+        .badge-success { background: rgba(40,167,69,0.12); color: #28a745; }
+        .badge-danger { background: rgba(220,53,69,0.12); color: #dc3545; }
+        .badge-warning { background: rgba(255,193,7,0.12); color: #856404; }
+
+        /* ===== Empty State ===== */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #888888;
+        }
+        .empty-state i {
+            font-size: 48px;
+            color: #D3D0CE;
+            display: block;
+            margin-bottom: 16px;
+        }
+        .empty-state h3 {
+            font-size: 20px;
+            color: #454645;
+            margin-bottom: 8px;
+        }
+        .empty-state p {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #E86130;
+            color: #FFFFFF;
+            padding: 10px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        .btn-primary:hover {
+            background: #C94A1E;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(232,97,48,0.3);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .stat-box .number {
+                font-size: 20px;
+            }
+            .bookings-header h1 {
+                font-size: 26px;
+            }
+            .card {
+                padding: 16px;
+            }
+            .table th,
+            .table td {
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+        }
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .stat-box {
+                padding: 12px;
+            }
+            .stat-box .number {
+                font-size: 18px;
+            }
+            .stat-box .label {
+                font-size: 12px;
+            }
+            .bookings-header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+        <nav class="nav-container">
+            <div class="logo-container">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logo.png" alt="أناقة" class="logo-img">
+                </a>
+            </div>
+
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">الرئيسية</a>
+                <a href="branches.html" class="nav-link">الفروع</a>
+                <a href="my-bookings.html" class="nav-link active">حجوزاتي</a>
+                <a href="about.html" class="nav-link">عن الشركة</a>
+                <a href="contact.html" class="nav-link">تواصل معنا</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="booking.html" class="btn-booking">احجز موعدك</a>
+                <a href="login.html" class="btn-login">
+                    <i class="fas fa-right-to-bracket"></i>
+                    <span>تسجيل الدخول</span>
+                </a>
+                <button class="btn-mobile" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div id="mobile-menu" class="mobile-menu">
+            <div class="mobile-menu-content">
+                <a href="index.html" class="mobile-link">الرئيسية</a>
+                <a href="branches.html" class="mobile-link">الفروع</a>
+                <a href="my-bookings.html" class="mobile-link" style="color:#E86130;">حجوزاتي</a>
+                <a href="about.html" class="mobile-link">عن الشركة</a>
+                <a href="contact.html" class="mobile-link">تواصل معنا</a>
+                <a href="booking.html" class="mobile-booking">احجز موعدك</a>
+                <hr>
+                <a href="login.html" class="mobile-link" style="color:#E86130;">تسجيل الدخول</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="bookings-page">
+        <div class="bookings-wrapper">
+
+            <div class="bookings-header">
+                <h1><span>حجوزاتي</span></h1>
+                <p>عرض جميع حجوزاتك السابقة والحالية</p>
+            </div>
+
+            <!-- ===== Stats ===== -->
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="number">5</div>
+                    <div class="label">إجمالي الحجوزات</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number gold">3</div>
+                    <div class="label">قادمة</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number green">1</div>
+                    <div class="label">مكتملة</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number red">1</div>
+                    <div class="label">ملغية</div>
+                </div>
+            </div>
+
+            <!-- ===== Bookings List ===== -->
+            <div class="card">
+                <div class="card-title">
+                    <span>جميع الحجوزات</span>
+                    <span class="count">5</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>رقم الحجز</th>
+                                <th>الفرع</th>
+                                <th>التاريخ</th>
+                                <th>الوقت</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="booking-number">BK-0005</td>
+                                <td>الفرع الرئيسي</td>
+                                <td>15 أغسطس 2026</td>
+                                <td>10:00</td>
+                                <td><span class="badge badge-primary">مؤكد</span></td>
+                            </tr>
+                            <tr>
+                                <td class="booking-number">BK-0004</td>
+                                <td>فرع جدة</td>
+                                <td>14 أغسطس 2026</td>
+                                <td>14:30</td>
+                                <td><span class="badge badge-success">مكتمل</span></td>
+                            </tr>
+                            <tr>
+                                <td class="booking-number">BK-0003</td>
+                                <td>فرع الدمام</td>
+                                <td>14 أغسطس 2026</td>
+                                <td>09:00</td>
+                                <td><span class="badge badge-danger">ملغي</span></td>
+                            </tr>
+                            <tr>
+                                <td class="booking-number">BK-0002</td>
+                                <td>الفرع الرئيسي</td>
+                                <td>13 أغسطس 2026</td>
+                                <td>11:00</td>
+                                <td><span class="badge badge-primary">مؤكد</span></td>
+                            </tr>
+                            <tr>
+                                <td class="booking-number">BK-0001</td>
+                                <td>فرع جدة</td>
+                                <td>13 أغسطس 2026</td>
+                                <td>16:00</td>
+                                <td><span class="badge badge-warning">منتهي</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ===== CTA ===== -->
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="booking.html" class="btn-primary">
+                    <i class="fas fa-calendar-plus"></i> حجز موعد جديد
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <a href="index.html" class="footer-logo">
+                    <img src="images/logo.png" alt="أناقة">
+                </a>
+                <p class="footer-description">
+                    أناقة للخياطة تقدم لكم خدمات الخياطة والتفصيل
+                    بجودة عالية واهتمام بأدق التفاصيل.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-snapchat-ghost"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">روابط سريعة</h4>
+                <a href="index.html" class="footer-link"><i class="fas fa-chevron-left"></i> الرئيسية</a>
+                <a href="branches.html" class="footer-link"><i class="fas fa-chevron-left"></i> فروعنا</a>
+                <a href="my-bookings.html" class="footer-link"><i class="fas fa-chevron-left"></i> حجوزاتي</a>
+                <a href="about.html" class="footer-link"><i class="fas fa-chevron-left"></i> عن الشركة</a>
+                <a href="contact.html" class="footer-link"><i class="fas fa-chevron-left"></i> تواصل معنا</a>
+                <a href="booking.html" class="footer-link"><i class="fas fa-chevron-left"></i> حجز موعد</a>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">خدماتنا</h4>
+                <div class="footer-service"><i class="fas fa-scissors"></i> الخياطة والتفصيل</div>
+                <div class="footer-service"><i class="fas fa-shirt"></i> تفصيل الملابس</div>
+                <div class="footer-service"><i class="fas fa-ruler-combined"></i> أخذ المقاسات</div>
+                <div class="footer-service"><i class="fas fa-star"></i> جودة وأناقة</div>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">تواصل معنا</h4>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <span>الهاتف</span>
+                        <a href="tel:+966500000000">+966 50 000 0000</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <span>البريد الإلكتروني</span>
+                        <a href="mailto:info@anagah.com">info@anagah.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-location-dot"></i>
+                    <div>
+                        <span>العنوان</span>
+                        <span>الرياض، المملكة العربية السعودية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p>&copy; 2026 أناقة للخياطة. جميع الحقوق محفوظة.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <span>|</span>
+                    <a href="#">الشروط والأحكام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="js/main.js"></script>
+
+</body>
+</html>
